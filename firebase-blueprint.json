@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile data including student or recruiter specific info.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "recruiter"] },
+        "bio": { "type": "string" },
+        "github": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "phone": { "type": "string" },
+        "isPremium": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A student's proof of work project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "links": { "type": "array", "items": { "type": "string" } },
+        "thumbnail": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verification certificate awarded to a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "userId": { "type": "string" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "certificateNumber": { "type": "string" },
+        "hasPaid": { "type": "boolean" }
+      },
+      "required": ["id", "projectId", "userId"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Records of UPI payments for certificates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "amount": { "type": "number" },
+        "upiId": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Global user profiles"
+    },
+    "projects": {
+      "schema": "Project",
+      "description": "Project gallery"
+    },
+    "certificates": {
+      "schema": "Certificate",
+      "description": "Issued certificates"
+    },
+    "payments": {
+      "schema": "Payment",
+      "description": "Payment logs for certificate unlocks"
+    }
+  }
+}

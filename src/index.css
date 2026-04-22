@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #06b6d4; /* Cyan-500 */
+  --color-accent: #22d3ee; /* Cyan-400 */
+  --color-surface-dark: #0F1115;
+  --color-surface-card: #161920;
+  --color-surface-sidebar: #12141B;
+  --color-border-subtle: #1e293b; /* Slate-800 */
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
+  --font-display: 'Inter', sans-serif; /* Geometric balance uses bold sans */
+}
+
+@layer base {
+  body {
+    @apply bg-surface-dark text-slate-200 antialiased selection:bg-primary/30 selection:text-primary;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans font-black tracking-tighter uppercase italic;
+  }
+}
+
+.axiom-card {
+  @apply bg-surface-card border border-border-subtle rounded-xl hover:border-primary/50 transition-colors;
+}
+
+.axiom-label {
+  @apply text-[10px] uppercase tracking-widest text-slate-500;
+}
+
+.axiom-button-primary {
+  @apply bg-primary text-slate-900 font-bold px-6 py-3 rounded-sm shadow-[0_0_15px_rgba(6,182,212,0.4)] hover:bg-accent transition-all uppercase tracking-tighter;
+}
+
+.axiom-button-secondary {
+  @apply bg-slate-800 text-white font-bold px-6 py-3 rounded-lg border border-slate-700 hover:bg-slate-700 transition-colors uppercase text-sm;
+}
+
+.axiom-input {
+  @apply bg-black/20 border border-border-subtle rounded-lg p-4 focus:border-primary transition-colors outline-none text-slate-200 placeholder:text-slate-600;
+}
